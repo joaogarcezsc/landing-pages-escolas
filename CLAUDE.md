@@ -4,7 +4,7 @@ Leia `README-GERAL.md` antes de começar e, se existir, `documentação/CONTINUI
 
 ## Regras inegociáveis
 
-- **Projeto já entregue** (`clientes/*-publicar/` e o cliente correspondente em `clients/`, ambos fora do Git): somente leitura. Não editar, mover, corrigir nem gerar build que o sobrescreva. Não usar `build.mjs --todos`.
+- **Projeto já entregue** (`clientes/*-publicar/` e `backcups/`, fora do Git): não sobrescrever nem apagar. A página nova do cliente real fica em `clients/` (também fora do Git) e é publicada em pasta separada; alterar só a pedido. Não usar `build.mjs --todos`.
 - **Repositório público:** não versionar `clientes/`, `documentação/`, `backcups/`, capturas, telefones, preços nem fotos de crianças. Não excluir arquivos locais para contornar isso.
 - **Push:** informar o conteúdo exato e obter autorização antes. Cada push na `main` publica o site.
 - **Veracidade:** não inventar dados das escolas. O briefing em `clientes/<escola>/README.md` define o que pode ser dito.
@@ -17,7 +17,7 @@ Leia `README-GERAL.md` antes de começar e, se existir, `documentação/CONTINUI
 - HTML, CSS e JavaScript puro. Sem frameworks, sem `npm install` no projeto.
 - Gerador: `template/template-landing/template-landing/`. Páginas sob medida usam `src/demo/`; o modelo-base usa o restante de `src/`.
 - Mudou `build.mjs` ou `src/` fora de `src/demo/`? Compare a saída do modelo-base antes e depois, em uma cópia temporária.
-- Mudou `src/demo/`? Reveja as três demonstrações.
+- Mudou `src/demo/`? Reveja as três demonstrações e o cliente real (`oficial: true` no config.js: sem aviso e sem `noindex`).
 - Caminhos sempre relativos. `dist/` e `site/` são gerados: não editar.
 - Cada escola tem linguagem própria (CEOS: fluxo; El Shadday: constelações e arcos; Alternativo: circuito e diagonais). Não misturar.
 

@@ -48,7 +48,7 @@ O que está marcado como "só local" não vai para o GitHub (ver `.gitignore`). 
 | `style.css` | Aparência |
 | `assets/` | `images/`, `fonts/` e `icons/` |
 
-Em comum (`src/demo/`): `kit.mjs` (cabeçalho, ícones, títulos animados, WhatsApp, aviso), `base.css` e `demo.js` (menu, entradas, rolagem, ponteiro).
+Em comum (`src/demo/`): `kit.mjs` (cabeçalho, ícones, títulos animados, metadados, aviso), `atendimento.mjs/.js/.css` (formulário que monta a mensagem do WhatsApp), `base.css` e `demo.js` (menu, entradas, rolagem, ponteiro).
 
 ## Comandos
 
@@ -73,7 +73,8 @@ A conferência interrompe o processo se encontrar arquivo ausente, caminho absol
 ## Atualizar uma página
 
 - **Texto:** `config.js`. Em títulos, `*palavra*` destaca e `|` quebra a linha.
-- **WhatsApp:** `contato.whatsapp`, só números, com 55 e DDD. Vazio, os botões mostram uma prévia da conversa; preenchido, abrem o WhatsApp com a mensagem pronta. A conferência procura telefones no formato escrito, então o link não a aciona.
+- **WhatsApp:** `contato.whatsapp`, só números, com 55 e DDD. Vazio, o atendimento vai até a conferência, avisa que o número não está conectado e oferece copiar a mensagem; preenchido, o último botão abre o WhatsApp com a mensagem pronta. A conferência procura telefones no formato escrito, então o link não a aciona.
+- **Atendimento:** textos, etapas de ensino e assuntos em `atendimento`, no `config.js`; aparência no fim do `style.css` de cada escola.
 - **Fotos:** substitua as ilustrações da galeria em `pagina.mjs` por `<img>` com `alt`, `width` e `height`. Só com autorização de uso de imagem dos responsáveis.
 - **Site contratado:** remova o aviso e o `noindex` (em `src/demo/kit.mjs`) somente para o cliente que contratou, e ajuste `url`.
 
