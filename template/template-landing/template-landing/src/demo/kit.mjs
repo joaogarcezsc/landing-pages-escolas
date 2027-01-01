@@ -2,8 +2,9 @@
 // Aqui fica só o que é funcional; a aparência de cada escola está em clients/<cliente>/.
 import { attr, t } from "../helpers.mjs";
 import { WHATSAPP_ICON } from "../icons.mjs";
+import { atender, janelaAtendimento } from "./atendimento.mjs";
 
-export { attr, t, WHATSAPP_ICON };
+export { attr, t, WHATSAPP_ICON, atender };
 export const AVISO = "Demonstração conceitual — proposta independente, não oficial.";
 
 const TRACOS = {
@@ -28,6 +29,8 @@ const TRACOS = {
   musica: '<path d="M9 18V5.500l11-2V16"/><circle cx="6.300" cy="18" r="2.700"/><circle cx="17.300" cy="16" r="2.700"/>',
   robo: '<rect x="4.500" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.500M2 12v3.500M22 12v3.500M9.500 16h5"/><circle cx="12" cy="3.300" r="1.200"/><circle cx="9" cy="12.500" r=".8"/><circle cx="15" cy="12.500" r=".8"/>',
   bola: '<circle cx="12" cy="12" r="9"/><path d="m12 8 3.800 2.800-1.500 4.400H9.700l-1.500-4.400zM12 8V3M15.800 10.800l4.800-1.500M14.300 15.200l3 4M9.700 15.200l-3 4M8.200 10.800 3.400 9.300"/>',
+  calendario: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8.500 15l2.300 2.300L15.500 13"/>',
+  balao: '<path d="M20.500 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.600A8 8 0 1 1 20.500 11.500z"/><path d="M9 10.200h7M9 13.400h4.500"/>',
   foto: '<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20A1.500 1.500 0 0 1 21.500 9v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.600"/>',
 };
 
@@ -52,33 +55,8 @@ export function luz(texto) {
   return ps.map((p, i) => `<span style="--i:${i}">${t(p)}</span>`).join(" ").replace(/^/, `<span class="luz" data-prog style="--n:${ps.length}">`) + "</span>";
 }
 
-export const zapUrl = ({ contato }) => `https://wa.me/${contato.whatsapp}?text=${encodeURIComponent(contato.mensagem)}`;
-
-/**
- * Chamada de WhatsApp. Com número confirmado, é um link direto.
- * Sem número, abre uma prévia da conversa: nunca publica um destino fictício.
- */
-export function zap(site, texto, cls = "btn") {
-  const miolo = `${WHATSAPP_ICON}<span>${t(texto)}</span>`;
-  return site.contato.whatsapp
-    ? `<a class="${cls}" href="${attr(zapUrl(site))}" target="_blank" rel="noopener">${miolo}</a>`
-    : `<button class="${cls}" type="button" data-zap aria-haspopup="dialog">${miolo}</button>`;
-}
-
-export function janelaZap(site) {
-  if (site.contato.whatsapp) return "";
-  return `<dialog class="zapj" aria-labelledby="zapj-t">
-  <div class="zapj__c">
-    <header><img src="${attr(site.logo.arquivo)}" alt="" width="${site.logo.w}" height="${site.logo.h}"><p id="zapj-t"><b>${t(site.nome)}</b><span>Prévia do atendimento</span></p><button type="button" data-fechar aria-label="Fechar">&times;</button></header>
-    <div class="zapj__m"><p>${t(site.contato.mensagem)}</p></div>
-    <footer><p><b>É assim que a conversa começa.</b> A família toca no botão e o WhatsApp abre com a mensagem pronta. Nesta demonstração, o número oficial ainda não foi conectado.</p><button type="button" class="btn" data-fechar>Entendi</button></footer>
-  </div>
-</dialog>`;
-}
-
 export function cabecalho(site, itens, cta) {
-  return `<p class="aviso">${AVISO}</p>
-<header class="topo">
+  return `${site.oficial ? "" : `<p class="aviso">${AVISO}</p>\n`}<header class="topo">
   <div class="topo__l">
     <a class="marca" href="#inicio"><img src="${attr(site.logo.arquivo)}" alt="${attr(site.logo.alt)}" width="${site.logo.w}" height="${site.logo.h}">${site.logo.texto ? `<span>${t(site.logo.texto)}</span>` : ""}</a>
     <nav class="menu" id="menu" aria-label="Principal">${itens.map(([id, r]) => `<a href="#${id}">${t(r)}</a>`).join("")}</nav>
@@ -88,7 +66,18 @@ export function cabecalho(site, itens, cta) {
 </header>`;
 }
 
-export function documento(site, { corpo, cliente }) {
+/** Dados estruturados (schema.org) de um site oficial. */
+function esquema(site, base) {
+  const dias = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], { dias: d, periodos } = site.horario;
+  return {
+    "@context": "https://schema.org", "@type": site.seo.tipos, name: site.nome, slogan: site.slogan, telephone: site.contato.telefoneExibido,
+    address: { "@type": "PostalAddress", streetAddress: site.endereco.rua, addressLocality: site.endereco.cidade, addressRegion: site.endereco.uf, addressCountry: "BR" },
+    openingHours: periodos.map(([a, b]) => `${dias[d[0]]}-${dias[d.at(-1)]} ${a}-${b}`),
+    ...(base ? { url: base, logo: base + site.logo.arquivo, image: base + site.seo.imagemSocial } : {}),
+  };
+}
+
+export function documento(site, { corpo, cliente, arteAtendimento = "" }) {
   const base = site.url ? site.url.replace(/\/?$/, "/") : "";
   return `<!DOCTYPE html>
 <!-- Arquivo gerado por build.mjs. Não edite aqui: altere clients/${cliente}/ -->
@@ -98,27 +87,28 @@ export function documento(site, { corpo, cliente }) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${t(site.seo.titulo)}</title>
   <meta name="description" content="${attr(site.seo.descricao)}">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="${attr(site.corTema)}">
+${site.oficial ? "" : `  <meta name="robots" content="noindex, nofollow">\n`}  <meta name="theme-color" content="${attr(site.corTema)}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="${attr(site.seo.titulo)}">
-  <meta property="og:description" content="${attr(site.seo.descricao)}">
+  <meta property="og:site_name" content="${attr(site.nome)}">
+  <meta property="og:title" content="${attr(site.seo.tituloSocial || site.seo.titulo)}">
+  <meta property="og:description" content="${attr(site.seo.descricaoSocial || site.seo.descricao)}">
   <meta property="og:image" content="${attr(base + site.seo.imagemSocial)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  ${base ? `<meta property="og:url" content="${attr(base)}">` : ""}
+  ${base ? `<meta property="og:url" content="${attr(base)}">\n  <link rel="canonical" href="${attr(base)}">` : ""}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${attr(site.favicon)}">
   ${site.fontes.map((f) => `<link rel="preload" href="assets/fonts/${attr(f)}" as="font" type="font/woff2" crossorigin>`).join("\n  ")}
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.className="js";setTimeout(function(){if(!window.LP_OK)document.documentElement.className=""},4000)</script>
+${(site.precarregar || []).map((f) => `  <link rel="preload" href="${attr(f)}" as="image">\n`).join("")}  <link rel="stylesheet" href="css/style.css">
+${site.oficial ? `  <script type="application/ld+json">${JSON.stringify(esquema(site, base)).replace(/</g, "\\u003c")}</script>\n` : ""}  <script>document.documentElement.className="js";setTimeout(function(){if(!window.LP_OK)document.documentElement.className=""},4000)</script>
   <script src="js/demo.js" defer></script>
+  <script src="js/atendimento.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 ${corpo}
-${janelaZap(site)}
+${janelaAtendimento(site, ico, arteAtendimento)}
 </body>
 </html>
 `;

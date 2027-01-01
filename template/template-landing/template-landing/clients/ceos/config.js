@@ -16,7 +16,20 @@ window.SITE_CONFIG = {
   // PENDENTE: número oficial não confirmado. Ao confirmar: só números, com 55 e DDD.
   contato: {
     whatsapp: "",
-    mensagem: "Olá! Conheci o site do Colégio CEOS e gostaria de saber mais sobre as matrículas 2027.",
+  },
+
+  // Perguntas do atendimento personalizado (lógica em src/demo/atendimento.mjs)
+  atendimento: {
+    saudacao: "Olá! Como o CEOS pode ajudar?",
+    convite: "Responda a poucas perguntas e a conversa já chega pronta à escola.",
+    etapas: ["Educação Infantil", "Ensino Fundamental"],
+    interesse: {
+      rotulo: "Turno de preferência", pergunta: "Qual turno combina com a família?",
+      ajuda: "A escola confirma os turnos e as vagas disponíveis.",
+      opcoes: ["Manhã", "Tarde", "Ainda não sei"],
+    },
+    assuntos: ["Secretaria", "Financeiro", "Cantina", "Outro assunto"],
+    detalheMatricula: "Matrículas 2027, por etapa",
   },
 
   hero: {

@@ -57,28 +57,27 @@ async function buildCustom(client, dir, site) {
     if (!file || !fs.existsSync(path.join(dir, file))) throw new Error(`Arquivo não encontrado: clients/${client}/${file}`);
     return path.join(dir, file);
   };
-  for (const key of ["nome", "logo", "favicon", "seo", "contato", "fontes", "corTema"]) if (!site[key]) throw new Error(`Falta "${key}" em clients/${client}/config.js`);
-  const { whatsapp, mensagem } = site.contato;
+  for (const key of ["nome", "logo", "favicon", "seo", "contato", "atendimento", "fontes", "corTema"]) if (!site[key]) throw new Error(`Falta "${key}" em clients/${client}/config.js`);
+  const { whatsapp } = site.contato;
   if (whatsapp && !/^\d{12,13}$/.test(whatsapp)) throw new Error('contato.whatsapp deve ter só números, com 55 e DDD, ou ficar vazio ("") enquanto não for confirmado');
-  if (!mensagem) throw new Error('Falta "contato.mensagem"');
   need(site.favicon);
   need(site.seo.imagemSocial);
   site.fontes.forEach((f) => need(`assets/fonts/${f}`));
   const logo = imageSize(need(site.logo.arquivo));
   Object.assign(site.logo, { w: logo.width, h: logo.height });
 
-  const { default: pagina } = await import(pathToFileURL(need("pagina.mjs")));
-  const html = documento(site, { corpo: pagina(site), cliente: client });
+  const { default: pagina, atendimento: arteAtendimento } = await import(pathToFileURL(need("pagina.mjs")));
+  const html = documento(site, { corpo: pagina(site), cliente: client, arteAtendimento });
   const demo = path.join(ROOT, "src", "demo");
   const out = path.join(ROOT, "dist", client);
   fs.rmSync(out, { recursive: true, force: true });
   for (const d of ["css", "js"]) fs.mkdirSync(path.join(out, d), { recursive: true });
   fs.cpSync(path.join(dir, "assets"), path.join(out, "assets"), { recursive: true });
-  fs.copyFileSync(path.join(demo, "demo.js"), path.join(out, "js", "demo.js"));
-  fs.writeFileSync(path.join(out, "css", "style.css"), fs.readFileSync(path.join(demo, "base.css"), "utf8") + fs.readFileSync(need("style.css"), "utf8"));
+  for (const f of ["demo.js", "atendimento.js"]) fs.copyFileSync(path.join(demo, f), path.join(out, "js", f));
+  fs.writeFileSync(path.join(out, "css", "style.css"), ["base.css", "atendimento.css"].map((f) => fs.readFileSync(path.join(demo, f), "utf8")).join("") + fs.readFileSync(need("style.css"), "utf8"));
   fs.writeFileSync(path.join(out, "index.html"), html);
   console.log(`✔ ${client} -> dist/${client}/`);
-  if (!whatsapp) console.log("  pendente: contato.whatsapp vazio; os botões mostram a prévia da conversa.");
+  if (!whatsapp) console.log("  pendente: contato.whatsapp vazio; o atendimento funciona até a conferência e oferece copiar a mensagem.");
 }
 
 async function build(client) {

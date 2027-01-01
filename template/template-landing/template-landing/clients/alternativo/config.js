@@ -16,7 +16,20 @@ window.SITE_CONFIG = {
   // PENDENTE: número oficial não confirmado. Ao confirmar: só números, com 55 e DDD.
   contato: {
     whatsapp: "",
-    mensagem: "Olá! Conheci o site do Colégio Alternativo e gostaria de saber mais sobre as matrículas 2027.",
+  },
+
+  // Perguntas do atendimento personalizado (lógica em src/demo/atendimento.mjs)
+  atendimento: {
+    saudacao: "Qual conexão você procura?",
+    convite: "Responda a poucas perguntas e a conversa já chega pronta à escola.",
+    etapas: ["Educação Infantil", "Ensino Fundamental", "Ensino Médio"],
+    interesse: {
+      rotulo: "Interesse", pergunta: "Integral ou regular?",
+      ajuda: "A escola confirma vagas, horários e etapas atendidas.",
+      opcoes: ["Ensino Integral", "Ensino regular", "Quero conhecer os dois"],
+    },
+    assuntos: ["Secretaria", "Direção", "Financeiro", "Cantina", "Coordenação", "Uniformes e Papelaria", "Música, robótica e esporte", "Outro assunto"],
+    detalheMatricula: "Matrículas 2027, por etapa",
   },
 
   hero: {

@@ -143,3 +143,26 @@ h2{font-size:clamp(2.7rem,6.6vw,5.6rem)}
 .rodape nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto}.rodape a{color:#fff;padding:10px 0;text-underline-offset:4px}.rodape nav a{text-decoration:none}.rodape nav a:hover{color:var(--lima)}
 .cred{border-top:1px solid #ffffff2e;margin-top:36px;padding-top:22px;font-size:.92rem;display:grid;gap:8px}
 @media(min-width:900px){.rodape{padding-bottom:40px}.cred{grid-template-columns:1fr auto;gap:40px}.fixo{display:none}}
+.btn .ico{width:24px;height:24px;stroke-width:2.1}.final .acoes{justify-content:center}
+
+/* Atendimento: tela cheia, circuito de progresso e o robô como guia */
+.atd{--atd-borda:#3d7099;--atd-raio:0;--atd-foco:#a6ce19;--atd-de:translateY(100%);width:100%;height:100dvh}
+.atd__c,.atd__f{background:var(--fundo);color:#d8e6f1}
+.atd legend{font-weight:900;font-stretch:84%;text-transform:uppercase;letter-spacing:-.02em;word-spacing:.08em;line-height:.98;font-size:clamp(2rem,6.4vw,3.9rem);color:#fff;margin-bottom:12px}
+.atd__rot,.atd__res dd{color:#fff}
+.atd__lado{background:var(--lima);color:var(--fundo)}.atd__nome{font-weight:900;font-stretch:84%;text-transform:uppercase;font-size:1.35rem}
+.atd__prog{gap:0;align-items:center;padding:4px 0}.atd__prog li{opacity:1;height:5px;border-radius:0;background:#032b4b40;position:relative;margin-right:20px}.atd__prog li::after{content:"";position:absolute;right:-20px;top:-8px;width:20px;height:20px;box-sizing:border-box;border:5px solid #6f8c0a;background:var(--lima);transition:.35s var(--mola)}
+.atd__prog .feito,.atd__prog .atual{background:var(--fundo)}.atd__prog .feito::after,.atd__prog .atual::after{border-color:var(--fundo)}.atd__prog .atual::after{background:#d9142f;transform:rotate(45deg) scale(1.15)}
+.atd input:not([type=radio]),.atd textarea{color:var(--txt);border-color:#fff}
+.atd__menu button{background:var(--mar);color:#d8e6f1;border:0;padding:20px 44px 20px 24px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}.atd__menu b{color:#fff;font-size:1.3rem;font-weight:800}.atd__menu .ico{color:var(--lima)}
+.atd__menu button:hover{background:#d9142f;color:#fff;padding-left:40px}.atd__menu button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--lima)}
+.atd__op span{background:var(--mar)}.atd__op b{color:#fff}.atd__op:hover span{border-color:var(--lima)}.atd__op input:checked+span{background:var(--lima);border-color:var(--lima)}.atd__op input:checked+span b{color:var(--fundo)}
+.atd__erro{color:#ffb3bd}.atd :is(input,textarea)[aria-invalid]{border-color:#ff8495;outline:2px solid #ff8495}
+.atd__b{font-weight:800}.atd__b.segue{background:#d9142f;color:#fff}.atd__b.segue:hover{background:var(--lima);color:var(--fundo)}
+.atd__x{border-radius:0;background:var(--fundo);color:#fff}
+@media(min-width:860px){
+  .atd__c{grid-template-columns:minmax(300px,34vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .atd__lado{padding:clamp(28px,4vw,60px) clamp(40px,6vw,90px) 0 clamp(24px,4vw,60px);align-content:start;gap:14px;clip-path:polygon(0 0,100% 0,calc(100% - 50px) 100%,0 100%)}.atd__nome{font-size:clamp(1.9rem,2.7vw,3rem);line-height:.98}.atd__prog{order:0}.atd__cont{font-size:1.05rem;font-weight:700}
+  .atd__arte{display:block;position:absolute;left:0;right:40px;bottom:0}.atd__arte .robo{width:min(100%,420px)}.atd__arte .cabeca>rect:nth-of-type(3){fill:#fff}.atd__arte .olho{transform:translateX(14px)}
+  .atd__corpo,.atd__pe{padding-inline:clamp(24px,5vw,80px)}.atd__corpo{padding-top:clamp(40px,8vh,90px)}.atd__corpo>*{max-width:760px}.atd__pe{padding-bottom:28px;border:0}.atd__pe .segue,.atd__pe .envia{max-width:360px}
+}

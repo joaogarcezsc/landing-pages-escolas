@@ -1,17 +1,19 @@
-import { t, ico, titulo, luz, zap, cabecalho, creditos, WHATSAPP_ICON } from "../../src/demo/kit.mjs";
+import { t, ico, titulo, luz, atender, cabecalho, creditos, WHATSAPP_ICON } from "../../src/demo/kit.mjs";
 import * as arte from "./arte.mjs";
 
 const ic = (n) => (n === "zap" ? WHATSAPP_ICON : ico(n));
 const estrelaSolta = (cls, cor) => `<svg class="solta ${cls}" viewBox="-26 -26 52 52" aria-hidden="true">${arte.estrela(0, 0, 1, cor)}</svg>`;
 
-export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas"], ["vozes", "Nosso jeito"], ["galeria", "Álbum"], ["acesso", "Acesso rápido"]], zap(s, "Falar com a escola", "btn btn--v"))}
+export const atendimento = `<svg class="in" viewBox="-18 -6 206 176">${arte.constelacao("capelo", { linha: "#8fbf8f" })}</svg>`;
+
+export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas"], ["vozes", "Nosso jeito"], ["galeria", "Álbum"], ["acesso", "Acesso rápido"]], atender(s, "Atendimento", "btn btn--v", "", ico("balao")))}
 <main id="conteudo">
 <section class="hero" id="inicio">
   <div class="caixa hero__t">
     <h1 class="tit">${titulo(s.hero.titulo)}</h1>
     ${estrelaSolta("s1", "#B52E35")}${estrelaSolta("s2", "#347C4C")}${estrelaSolta("s3", "#8fbf8f")}
     <div class="hero__l"><p class="rv" style="--d:.4s">${t(s.hero.texto)}</p>
-    <div class="acoes rv" style="--d:.55s">${zap(s, "Conversar pelo WhatsApp", "btn btn--v")}<a class="btn btn--c" href="#etapas">Ver as etapas</a></div></div>
+    <div class="acoes rv" style="--d:.55s">${atender(s, "Iniciar atendimento", "btn btn--v", "", ico("balao"))}<a class="btn btn--c" href="#etapas">Ver as etapas</a></div></div>
   </div>
   <div class="janela" data-in>${arte.panorama}<i class="cadente" aria-hidden="true"></i></div>
 </section>
@@ -50,7 +52,7 @@ export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas
 
 <section class="final" id="contato" data-prog>
   <svg class="final__e" viewBox="-26 -26 52 52" aria-hidden="true">${arte.estrela(0, 0, 1, "#3f8c58")}</svg>
-  <div class="caixa"><h2 class="tit">${titulo(s.contato_final.titulo)}</h2><p class="rv">${t(s.contato_final.texto)}</p><div class="rv">${zap(s, "Chamar no WhatsApp", "btn btn--m")}</div></div>
+  <div class="caixa"><h2 class="tit">${titulo(s.contato_final.titulo)}</h2><p class="rv">${t(s.contato_final.texto)}</p><div class="rv acoes">${atender(s, "Agendar uma visita", "btn btn--m", "visita", ico("calendario"))}${atender(s, "Consultar matrículas", "btn btn--e", "matricula")}</div></div>
 </section>
 </main>
 <footer class="rodape"><div class="caixa">
@@ -58,4 +60,4 @@ export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas
   <nav aria-label="Rodapé"><a href="#sobre">A escola</a><a href="#etapas">Etapas</a><a href="#vozes">Nosso jeito</a><a href="#acesso">Acesso rápido</a></nav></div>
   ${creditos(s)}
 </div></footer>
-<div class="fixo">${zap(s, "WhatsApp", "btn btn--z")}</div>`;
+<div class="fixo">${atender(s, "Atendimento", "btn btn--v", "", ico("balao"))}</div>`;

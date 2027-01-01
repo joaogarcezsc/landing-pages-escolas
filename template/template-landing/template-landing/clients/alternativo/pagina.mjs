@@ -1,19 +1,21 @@
-import { t, ico, titulo, zap, cabecalho, creditos } from "../../src/demo/kit.mjs";
+import { t, ico, titulo, atender, cabecalho, creditos } from "../../src/demo/kit.mjs";
 import * as arte from "./arte.mjs";
 
 const chips = (l) => `<ul class="chips">${l.map((x, i) => `<li style="--i:${i}">${t(x)}</li>`).join("")}</ul>`;
 
+export const atendimento = arte.robo;
+
 export default (s) => {
   const f = s.faixa.map((x) => `<span>${t(x)}</span>`).join("");
   const a = s.atividades;
-  return `${cabecalho(s, [["etapas", "Etapas"], ["integral", "Integral"], ["atividades", "Atividades"], ["galeria", "Galeria"], ["acesso", "Setores"]], zap(s, "Falar com a escola", "btn btn--r"))}
+  return `${cabecalho(s, [["etapas", "Etapas"], ["integral", "Integral"], ["atividades", "Atividades"], ["galeria", "Galeria"], ["acesso", "Setores"]], atender(s, "Atendimento", "btn btn--r", "", ico("balao")))}
 <main id="conteudo">
 <section class="hero" id="inicio" data-ponteiro>
   <div class="caixa hero__g">
     <div class="hero__t">
       <h1 class="tit">${titulo(s.hero.titulo)}</h1>
       <p class="hero__p rv" style="--d:.5s">${t(s.hero.texto)}</p>
-      <div class="acoes rv" style="--d:.65s">${zap(s, "Conversar pelo WhatsApp", "btn btn--r")}<a class="btn btn--l" href="#atividades">Ver atividades</a></div>
+      <div class="acoes rv" style="--d:.65s">${atender(s, "Iniciar atendimento", "btn btn--r", "", ico("balao"))}<a class="btn btn--l" href="#atividades">Ver atividades</a></div>
     </div>
     <div class="hero__a" data-in>${arte.circuito(s.logo)}</div>
   </div>
@@ -58,7 +60,7 @@ export default (s) => {
 
 <section class="final" id="contato" data-prog>
   <svg class="fios" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${["M-20 90H250L400 240V320H470", "M-20 540H200L320 420H470", "M1460 120H1190L1050 260V330H960", "M1460 560H1260L1110 410H960", "M720-20V60L640 130", "M720 660V590L800 530"].map((d, i) => `<path class="tr" d="${d}"/><path class="liga l${i % 3}" pathLength="1" d="${d}"/>`).join("")}</svg>
-  <div class="caixa"><h2 class="tit">${titulo(s.contato_final.titulo)}</h2><p class="rv">${t(s.contato_final.texto)}</p><div class="rv">${zap(s, "Chamar no WhatsApp", "btn btn--z")}</div></div>
+  <div class="caixa"><h2 class="tit">${titulo(s.contato_final.titulo)}</h2><p class="rv">${t(s.contato_final.texto)}</p><div class="rv acoes">${atender(s, "Agendar uma visita", "btn btn--r", "visita", ico("calendario"))}${atender(s, "Consultar matrículas", "btn btn--l", "matricula")}</div></div>
 </section>
 </main>
 <footer class="rodape"><div class="caixa">
@@ -66,5 +68,5 @@ export default (s) => {
   <nav aria-label="Rodapé"><a href="#etapas">Etapas</a><a href="#integral">Integral</a><a href="#atividades">Atividades</a><a href="#acesso">Setores</a></nav></div>
   ${creditos(s)}
 </div></footer>
-<div class="fixo">${zap(s, "WhatsApp", "btn btn--z")}</div>`;
+<div class="fixo">${atender(s, "Atendimento", "btn btn--r", "", ico("balao"))}</div>`;
 };

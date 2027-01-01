@@ -16,7 +16,19 @@ window.SITE_CONFIG = {
   // PENDENTE: número oficial não confirmado. Ao confirmar: só números, com 55 e DDD.
   contato: {
     whatsapp: "",
-    mensagem: "Olá! Conheci o site do Colégio El Shadday e gostaria de saber mais sobre a escola.",
+  },
+
+  // Perguntas do atendimento personalizado (lógica em src/demo/atendimento.mjs)
+  atendimento: {
+    saudacao: "Que bom ter você aqui. Por onde começamos?",
+    convite: "Responda a poucas perguntas e a conversa já chega pronta à escola.",
+    etapas: ["Educação Infantil", "Ensino Fundamental", "Ensino Médio"],
+    interesse: {
+      rotulo: "Turno de preferência", pergunta: "Qual turno combina com a família?",
+      ajuda: "A escola confirma os turnos e as vagas disponíveis.",
+      opcoes: ["Manhã", "Tarde", "Ainda não sei"],
+    },
+    assuntos: ["Lista de materiais", "Localização", "Trabalhe conosco", "Catálogo de empreendedores", "Outro assunto"],
   },
 
   hero: {

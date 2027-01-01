@@ -155,3 +155,22 @@ h2{font-size:clamp(2.3rem,5.2vw,4.1rem)}
 .cred{border-top:1px solid #ffffff2e;margin-top:36px;padding-top:22px;font-size:.9rem;display:grid;gap:8px}
 @media(min-width:900px){.rodape{padding-bottom:40px}.cred{grid-template-columns:1fr auto;gap:40px}.fixo{display:none}}
 .painel svg{overflow:visible}
+.btn .ico{width:24px;height:24px;stroke-width:2}
+
+/* Atendimento: o foguete sobe a cada etapa */
+.atd{--atd-borda:#b9d9ee;--atd-raio:28px;--atd-foco:#0757c8}
+.atd::backdrop{background:#071b55cc}
+.atd__c{color:#33446f}.atd legend,.atd__menu b,.atd__nome{font-family:Nunito,sans-serif;font-weight:900;letter-spacing:-.02em}.atd legend,.atd__rot,.atd__menu b,.atd__res dd{color:var(--mar)}
+.atd__lado{background:radial-gradient(120% 90% at 80% 10%,#0b62dc,#082b83 60%,#071b55);color:#dcecff}.atd__nome{color:#fff}
+.atd__prog li.feito,.atd__prog li.atual{background:var(--tq)}
+.atd__x{background:var(--claro);color:var(--mar)}
+.atd__menu .ico{box-sizing:content-box;padding:12px;border-radius:50%;background:var(--azul);color:#fff;transition:.3s}
+.atd__menu button{border-radius:60px;padding:10px 22px 10px 10px}
+@media(hover:hover){.atd__menu button:hover{background:var(--claro);border-color:var(--ciano);transform:translateX(8px)}.atd__menu button:hover .ico{background:var(--tq);color:var(--mar)}.atd__op:hover span{border-color:var(--ciano)}}
+.atd__op input:checked+span{background:var(--mar);border-color:var(--mar);color:#dcecff}.atd__op input:checked+span b{color:#fff}
+.atd__b{border-radius:99px}.atd__b.segue{background:var(--tq);color:var(--mar)}.atd__b.segue:hover{background:var(--ciano)}
+@media(min-width:860px){
+  .atd{border-radius:48px}.atd__c{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .atd__lado{padding:40px 32px;align-content:start;border-radius:0 0 120px 0}.atd__nome{font-size:2rem;line-height:1.05;font-style:italic}.atd__prog{order:0;margin-top:10px}
+  .atd__arte{display:block;position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(calc(74% - var(--prog,0)*42%));transition:transform 1.1s var(--ease)}.atd__arte svg{width:230px;margin:auto}
+}

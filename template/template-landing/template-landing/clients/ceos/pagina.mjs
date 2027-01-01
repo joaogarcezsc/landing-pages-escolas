@@ -1,4 +1,4 @@
-import { t, ico, titulo, zap, cabecalho, creditos } from "../../src/demo/kit.mjs";
+import { t, ico, titulo, atender, cabecalho, creditos } from "../../src/demo/kit.mjs";
 import * as arte from "./arte.mjs";
 
 const onda = (cls, d) => `<svg class="onda ${cls}" viewBox="0 0 2880 140" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -6,7 +6,9 @@ const ONDAS = onda("o1", "M0 70C240 0 480 0 720 70s480 70 720 0 480-70 720 0 480
   + onda("o2", "M0 80C240 20 480 20 720 80s480 60 720 0 480-60 720 0 480 60 720 0v60H0z")
   + onda("o3", "M0 96C240 50 480 50 720 96s480 46 720 0 480-46 720 0 480 46 720 0v44H0z");
 
-export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas"], ["proposta", "Proposta"], ["galeria", "Galeria"], ["acesso", "Acesso rápido"]], zap(s, "Falar com a escola", "btn btn--tq"))}
+export const atendimento = `<svg viewBox="-150 -140 300 700"><g fill="none" stroke-linecap="round"><path d="M0 110C-10 220 90 250 40 380S-60 520 0 700" stroke="#28d6d0" stroke-width="34"/><path d="M0 110c20 90-70 140-30 270S60 520 10 700" stroke="#fff" stroke-width="12"/></g>${arte.foguete}</svg>`;
+
+export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas"], ["proposta", "Proposta"], ["galeria", "Galeria"], ["acesso", "Acesso rápido"]], atender(s, "Atendimento", "btn btn--tq", "", ico("balao")))}
 <main id="conteudo">
 <section class="hero" id="inicio" data-ponteiro>
   <svg class="arcos" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 520C80 120 520-80 1020 60"/><path d="M-80 640C40 160 560-120 1180 40"/><path d="M700 980C1240 900 1500 560 1420 120"/></svg>
@@ -15,7 +17,7 @@ export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas
       <p class="selo rv"><b>Matrículas 2027</b> Educação Infantil e Fundamental</p>
       <h1 class="tit" style="--d:.1s">${titulo(s.hero.titulo)}</h1>
       <p class="hero__p rv" style="--d:.55s">${t(s.hero.texto)}</p>
-      <div class="acoes rv" style="--d:.7s">${zap(s, "Conversar pelo WhatsApp", "btn btn--tq")}<a class="btn btn--vidro" href="#proposta">Conhecer a proposta</a></div>
+      <div class="acoes rv" style="--d:.7s">${atender(s, "Iniciar atendimento", "btn btn--tq", "", ico("balao"))}<a class="btn btn--vidro" href="#proposta">Conhecer a proposta</a></div>
     </div>
     <div class="hero__a" data-in>${arte.hero}</div>
   </div>
@@ -77,7 +79,7 @@ export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas
     <div>
       <h2 class="tit">${titulo(s.contato_final.titulo)}</h2>
       <p class="rv">${t(s.contato_final.texto)}</p>
-      <div class="rv">${zap(s, "Chamar no WhatsApp", "btn btn--zap")}</div>
+      <div class="rv acoes">${atender(s, "Agendar uma visita", "btn btn--tq", "visita", ico("calendario"))}${atender(s, "Consultar matrículas", "btn btn--vidro", "matricula")}</div>
     </div>
     <svg class="final__f" viewBox="-150 -190 300 560" aria-hidden="true"><g fill="none" stroke-linecap="round"><path class="rastro" d="M0 110C-10 220 90 250 40 380" stroke="#28d6d0" stroke-width="34"/><path class="rastro" d="M0 110c20 90-70 140-30 270" stroke="#fff" stroke-width="12"/></g><g class="voo">${arte.foguete}</g></svg>
   </div>
@@ -88,4 +90,4 @@ export default (s) => `${cabecalho(s, [["sobre", "A escola"], ["etapas", "Etapas
   <nav aria-label="Rodapé"><a href="#sobre">A escola</a><a href="#etapas">Etapas</a><a href="#proposta">Proposta</a><a href="#acesso">Acesso rápido</a></nav></div>
   ${creditos(s)}
 </div></footer>
-<div class="fixo">${zap(s, "WhatsApp", "btn btn--zap")}</div>`;
+<div class="fixo">${atender(s, "Atendimento", "btn btn--tq", "", ico("balao"))}</div>`;

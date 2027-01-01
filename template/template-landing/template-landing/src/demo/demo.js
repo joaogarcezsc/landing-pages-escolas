@@ -1,4 +1,4 @@
-// Comportamento comum das páginas sob medida: menu, entradas, rolagem, ponteiro e prévia do WhatsApp.
+// Comportamento comum das páginas sob medida: menu, entradas, rolagem, ponteiro.
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -36,7 +36,7 @@
   $$("main>section,main>div").forEach((s) => pausa.observe(s));
 
   // Rolagem: progresso (--p, de 0 a 1) e parallax (--py)
-  const prog = $$("[data-prog]"), px = calmo ? [] : $$("[data-px]"), fixo = $(".fixo"), fim = $("#contato");
+  const prog = $$("[data-prog]"), px = calmo ? [] : $$("[data-px]"), fixo = $(".fixo"), fim = $("#contato,[data-fim]");
   let pedido = 0;
   function rolar() {
     pedido = 0;
@@ -80,13 +80,5 @@
     });
   }
 
-  // Prévia do WhatsApp (só existe enquanto não há número confirmado)
-  const janela = $(".zapj");
-  if (janela) {
-    document.addEventListener("click", (e) => {
-      if (e.target.closest("[data-zap]")) janela.showModal();
-      else if (e.target === janela || e.target.closest("[data-fechar]")) janela.close();
-    });
-  }
   window.LP_OK = true;
 })();
