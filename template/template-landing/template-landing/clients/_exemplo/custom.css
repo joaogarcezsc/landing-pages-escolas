@@ -1,0 +1,5 @@
+/* Exemplo de estilo exclusivo deste cliente */
+.btn, .contact__btn { border-radius: 10px; }
+.hero__photo { border-radius: 24px; }
+.ribbon { display: none; }
+.hero::before { display: none; }

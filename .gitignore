@@ -1,0 +1,25 @@
+# ===== Repositório PÚBLICO (GitHub Pages). Tudo abaixo fica só no computador. =====
+
+# Briefings, capturas de redes sociais, fotos de crianças e contatos
+/clientes/
+/backcups/
+/documentação/
+
+# Projeto Joana João: concluído, intocável e com fotos de crianças
+**/clients/joana-joao/
+
+# Pacotes antigos (contêm os arquivos acima)
+*.zip
+
+# Gerados
+dist/
+/site/
+node_modules/
+
+# Sistema, editor e segredos
+.DS_Store
+Thumbs.db
+desktop.ini
+.env*
+.claude/settings.local.json
+*.log
