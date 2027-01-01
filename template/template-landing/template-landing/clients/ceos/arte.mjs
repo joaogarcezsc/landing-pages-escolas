@@ -43,7 +43,7 @@ export const hero = `<svg class="arte" viewBox="0 0 680 730" role="img" aria-lab
 
 export const infantil = `<svg viewBox="0 0 420 320" aria-hidden="true">
   <circle class="nasce" cx="292" cy="128" r="84" fill="#fff" opacity=".9"/><circle class="nasce" cx="292" cy="128" r="58" fill="#13c9e8" opacity=".5"/>
-  <path d="M-300 300C-180 262-60 262 0 262c90-44 180-44 420-8 90 12 200 20 300 46v60H-300z" fill="#0d9fb4"/>
+  <path d="M-300 330C-200 330-60 291 0 262c90-44 180-44 420-8 90 12 200 20 300 46v60H-300z" fill="#0d9fb4"/>
   <g class="pula" style="--i:0"><rect x="52" y="186" width="98" height="98" rx="16" fill="#0757c8"/><path d="M134 186h0a16 16 0 0 1 16 16v66a16 16 0 0 1-16 16z" fill="#082b83"/><text x="94" y="256" font-size="68" font-weight="900" font-family="Nunito,sans-serif" text-anchor="middle" fill="#fff">A</text></g>
   <g class="pula" style="--i:1"><path d="M160 284a50 50 0 0 1 100 0z" fill="#fff"/><path d="M222 237a50 50 0 0 1 38 47h-26a90 90 0 0 0-12-47z" fill="#c9ecf7"/></g>
   <g class="pula" style="--i:2"><path d="m326 168 62 116H264z" fill="#071b55" stroke="#071b55" stroke-width="14" stroke-linejoin="round"/><circle cx="326" cy="248" r="14" fill="#28d6d0"/></g>
@@ -54,7 +54,7 @@ export const fundamental = `<svg viewBox="0 0 420 320" aria-hidden="true">
   <circle cx="262" cy="134" r="92" fill="#0757c8"/><path d="M190 76c40 26 120 20 156 96a92 92 0 0 1-110 50c30-60-20-90-46-146z" fill="#13c9e8"/>
   <g fill="none" stroke="#9df3f0" stroke-width="7" stroke-linecap="round"><path class="anel" d="M124 196c-20-40 90-106 190-118s120 24 60 66-210 90-250 52z"/></g>
   <g class="lua"><circle cx="372" cy="86" r="17" fill="#fff"/></g>
-  <path d="M-300 310C-180 290-90 290 0 276c120-40 260-44 420-14 90 16 200 20 300 48v60H-300z" fill="#04123f"/>
+  <path d="M-300 330C-220 330-90 306 0 276c120-40 260-44 420-14 90 16 200 20 300 48v60H-300z" fill="#04123f"/>
   <g><rect x="42" y="236" width="170" height="34" rx="8" fill="#fff"/><path d="M42 244a8 8 0 0 1 8-8h22v34H50a8 8 0 0 1-8-8z" fill="#28d6d0"/><rect x="62" y="202" width="150" height="34" rx="8" fill="#13c9e8"/><path d="M180 202h24a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8h-24z" fill="#0757c8"/><rect x="48" y="168" width="140" height="34" rx="8" fill="#0a47b8"/><path d="M62 180h80M62 190h50" stroke="#9df3f0" stroke-width="4" stroke-linecap="round"/></g>
   <g class="pula" style="--i:1" ><path d="M116 88 50 118l66 30 66-30z" fill="#fff"/><path d="M80 134v22c16 14 56 14 72 0v-22l-36 16z" fill="#c9ecf7"/><path d="M182 118v34" stroke="#28d6d0" stroke-width="5" stroke-linecap="round"/><circle cx="182" cy="156" r="7" fill="#28d6d0"/></g>
 </svg>`;

@@ -89,7 +89,7 @@ h2{font-size:clamp(2.3rem,5.2vw,4.1rem)}
 .pula{transform-box:fill-box;transform-origin:50% 100%}
 @media(prefers-reduced-motion:no-preference){.painel:hover .pula{animation:pula .7s var(--ease) calc(var(--i)*.08s)}@keyframes pula{40%{transform:translateY(-26px) scale(1.03,.97)}70%{transform:translateY(0) scale(1.05,.93)}}
 .nasce{transform-box:fill-box;transform-origin:center;transition:transform .8s var(--ease)}.painel:hover .nasce{transform:scale(1.16)}
-.lua{transform-origin:262px 134px;animation:gira 14s linear infinite}}
+.lua{transform-origin:262px 134px;animation:lua 5s ease-in-out infinite alternate}@keyframes lua{from{transform:rotate(-38deg)}to{transform:rotate(16deg)}}}
 
 /* Proposta */
 .proposta{position:relative;color:#d5e7ff;background:linear-gradient(160deg,#082b83,#0757c8 60%,#0a78d6);padding:clamp(150px,15vw,200px) 0 clamp(130px,13vw,170px)}

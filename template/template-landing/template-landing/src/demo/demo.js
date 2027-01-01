@@ -36,13 +36,13 @@
   $$("main>section,main>div").forEach((s) => pausa.observe(s));
 
   // Rolagem: progresso (--p, de 0 a 1) e parallax (--py)
-  const prog = $$("[data-prog]"), px = calmo ? [] : $$("[data-px]"), fixo = $(".fixo");
+  const prog = $$("[data-prog]"), px = calmo ? [] : $$("[data-px]"), fixo = $(".fixo"), fim = $("#contato");
   let pedido = 0;
   function rolar() {
     pedido = 0;
     const h = innerHeight;
     topo.classList.toggle("rolou", scrollY > 40);
-    if (fixo) fixo.classList.toggle("vis", scrollY > h * 0.7);
+    if (fixo) fixo.classList.toggle("vis", scrollY > h * 0.7 && fim.getBoundingClientRect().top > h * 0.6);
     const medidas = prog.map((el) => el.getBoundingClientRect());
     const medPx = px.map((el) => el.parentElement.getBoundingClientRect());
     prog.forEach((el, i) => {
