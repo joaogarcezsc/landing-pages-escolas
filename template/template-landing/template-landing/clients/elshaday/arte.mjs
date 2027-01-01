@@ -12,7 +12,7 @@ const DES = {
 /** Constelação: as linhas se desenham e as estrelas acendem em sequência. */
 export function constelacao(nome, { x = 0, y = 0, e = 1, linha = "#DCE9D7", ponto = "#F4F0D2", atraso = 0 } = {}) {
   const { p, l } = DES[nome];
-  return `<g class="const" transform="translate(${x} ${y}) scale(${e})" style="--a:${atraso}s">
+  return `<g class="const c-${nome}" transform="translate(${x} ${y}) scale(${e})" style="--a:${atraso}s">
     ${l.map(([a, b], i) => `<path pathLength="1" style="--i:${i}" d="M${p[a]}L${p[b]}" stroke="${linha}" stroke-width="2.200" stroke-linecap="round" fill="none"/>`).join("")}
     ${p.map(([px, py], i) => `<g transform="translate(${px} ${py}) scale(${i % 3 ? 0.3 : 0.46})"><path class="pt" style="--i:${i}" d="${E5}" fill="${ponto}" stroke="${ponto}" stroke-width="7" stroke-linejoin="round"/></g>`).join("")}
   </g>`;
